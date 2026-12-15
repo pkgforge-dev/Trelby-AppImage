@@ -37,7 +37,7 @@ REPO="https://github.com/trelby/trelby"
 git clone "$REPO" ./trelby
 
 cd ./trelby
-TAG="$(git tag --sort=-v:refname | grep -E '^v?[0-9]+(\.[0-9]+)*$' | head -n1)"
+TAG="$(git tag --sort=-v:refname | grep -vi 'import\|rc\|alpha\|beta' | head -n1)"
 git checkout "$TAG"
 echo "$TAG" > ~/version
 

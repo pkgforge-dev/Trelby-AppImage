@@ -15,8 +15,7 @@ pacman -Syu --noconfirm \
 	python-reportlab  \
 	python-setuptools \
 	python-wheel      \
-	python-wxpython   \
-	shared-mime-info
+	python-wxpython
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
@@ -35,10 +34,7 @@ ln -s /usr/share/xml/docbook /usr/share/sgml
 echo "Building Trelby..."
 echo "---------------------------------------------------------------"
 REPO="https://github.com/trelby/trelby"
-VERSION="$(git ls-remote --tags --refs --sort="v:refname" "$REPO" |
-	sed 's|.*refs/tags/||' |
-	grep -E '^v?[0-9]+(\.[0-9]+)*$' |
-	tail -n1)"
+VERSION="$(git ls-remote --tags --refs --sort="v:refname" "$REPO" | sed 's|.*refs/tags/||' | grep -E '^v?[0-9]+(\.[0-9]+)*$' | tail -n1)"
 git clone --depth 1 --branch "$VERSION" "$REPO" ./trelby
 echo "$VERSION" > ~/version
 
@@ -46,17 +42,12 @@ cd ./trelby
 make
 python -m build --wheel --no-isolation
 python -m installer --destdir=/ dist/*.whl
-cd ..
 
 rm -rf /usr/lib/python*/site-packages/tests
-install -Dm644 ./trelby/trelby/resources/trelby.desktop \
-	/usr/share/applications/trelby.desktop
-install -Dm644 ./trelby/trelby/resources/icon256.png \
-	/usr/share/trelby/resources/icon256.png
-install -Dm644 ./trelby/trelby/trelby.1.gz \
-	/usr/share/man/man1/trelby.1.gz
-install -Dm644 ./trelby.xml /usr/share/mime/packages/trelby.xml
-update-mime-database /usr/share/mime
+mkdir -p /usr/share/applications /usr/share/trelby/resources /usr/share/man/man1
+cp -v trelby/resources/trelby.desktop /usr/share/applications/trelby.desktop
+cp -v trelby/resources/icon256.png /usr/share/trelby/resources/icon256.png
+cp -v trelby/trelby.1.gz /usr/share/man/man1/trelby.1.gz
 
 # for some reason when xvfb-run is used in quick-sharun the app somehow
 # ends up dlopening mesa, which makes no sense at all, this does not happen when

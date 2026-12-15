@@ -34,11 +34,13 @@ ln -s /usr/share/xml/docbook /usr/share/sgml
 echo "Building Trelby..."
 echo "---------------------------------------------------------------"
 REPO="https://github.com/trelby/trelby"
-VERSION="$(git ls-remote --tags --refs --sort="v:refname" "$REPO" | sed 's|.*refs/tags/||' | grep -E '^v?[0-9]+(\.[0-9]+)*$' | tail -n1)"
-git clone --depth 1 --branch "$VERSION" "$REPO" ./trelby
-echo "$VERSION" > ~/version
+git clone "$REPO" ./trelby
 
 cd ./trelby
+TAG="$(git tag --sort=-v:refname | grep -E '^v?[0-9]+(\.[0-9]+)*$' | head -n1)"
+git checkout "$TAG"
+echo "$TAG" > ~/version
+
 make
 python -m build --wheel --no-isolation
 python -m installer --destdir=/ dist/*.whl

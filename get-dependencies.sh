@@ -33,22 +33,24 @@ ln -s /usr/share/xml/docbook /usr/share/sgml
 
 echo "Building Trelby..."
 echo "---------------------------------------------------------------"
-git clone https://github.com/trelby/trelby ./trelby
+git clone https://github.com/trelby/trelby ./trelby && (
+	cd ./trelby
 
-cd ./trelby
-TAG="$(git tag --sort=-v:refname | grep -vi 'import\|rc\|alpha\|beta' | head -n1)"
-git checkout "$TAG"
-echo "$TAG" > ~/version
+	TAG=$(git tag --sort=-v:refname | grep -vi 'import\|rc\|alpha\|beta' | head -1)
+	git checkout "$TAG"
 
-make
-python -m build --wheel --no-isolation
-python -m installer --destdir=/ dist/*.whl
+	make
+	python -m build --wheel --no-isolation
+	python -m installer --destdir=/ dist/*.whl
 
-rm -rf /usr/lib/python*/site-packages/tests
-mkdir -p /usr/share/applications /usr/share/trelby/resources /usr/share/man/man1
-cp -v trelby/resources/trelby.desktop /usr/share/applications/trelby.desktop
-cp -v trelby/resources/icon256.png /usr/share/trelby/resources/icon256.png
-cp -v trelby/trelby.1.gz /usr/share/man/man1/trelby.1.gz
+	rm -rf /usr/lib/python*/site-packages/tests
+	mkdir -p /usr/share/applications /usr/share/trelby/resources /usr/share/man/man1
+	cp -v trelby/resources/trelby.desktop /usr/share/applications/trelby.desktop
+	cp -v trelby/resources/icon256.png /usr/share/trelby/resources/icon256.png
+	cp -v trelby/trelby.1.gz /usr/share/man/man1/trelby.1.gz
+
+	echo "$TAG" > ~/version
+)
 
 # for some reason when xvfb-run is used in quick-sharun the app somehow
 # ends up dlopening mesa, which makes no sense at all, this does not happen when

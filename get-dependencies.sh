@@ -15,8 +15,7 @@ pacman -Syu --noconfirm \
 	python-reportlab  \
 	python-setuptools \
 	python-wheel      \
-	python-wxpython   \
-	shared-mime-info
+	python-wxpython
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
@@ -55,8 +54,6 @@ install -Dm644 ./trelby/trelby/resources/icon256.png \
 	/usr/share/trelby/resources/icon256.png
 install -Dm644 ./trelby/trelby/trelby.1.gz \
 	/usr/share/man/man1/trelby.1.gz
-install -Dm644 ./trelby.xml /usr/share/mime/packages/trelby.xml
-update-mime-database /usr/share/mime
 
 # for some reason when xvfb-run is used in quick-sharun the app somehow
 # ends up dlopening mesa, which makes no sense at all, this does not happen when

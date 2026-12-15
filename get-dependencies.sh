@@ -33,8 +33,7 @@ ln -s /usr/share/xml/docbook /usr/share/sgml
 
 echo "Building Trelby..."
 echo "---------------------------------------------------------------"
-REPO="https://github.com/trelby/trelby"
-git clone "$REPO" ./trelby
+git clone https://github.com/trelby/trelby ./trelby
 
 cd ./trelby
 TAG="$(git tag --sort=-v:refname | grep -vi 'import\|rc\|alpha\|beta' | head -n1)"

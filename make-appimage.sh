@@ -13,7 +13,7 @@ export DEPLOY_PYTHON=1
 export ALWAYS_SOFTWARE=1 # gtk3 is not hardware accelerated
 
 # Deploy dependencies
-quick-sharun /usr/bin/trelby
+quick-sharun /usr/bin/trelby /usr/lib/libgtk-3.so*
 
 # Additional changes can be done in between here
 

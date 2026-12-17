@@ -52,11 +52,6 @@ git clone https://github.com/trelby/trelby ./trelby && (
 	echo "$TAG" > ~/version
 )
 
-# for some reason when xvfb-run is used in quick-sharun the app somehow
-# ends up dlopening mesa, which makes no sense at all, this does not happen when
-# deploying locally, and I can reproduce the issue once I try with xvfb-run
-pacman -Rdd --noconfirm mesa
-
 # if you also have to make nightly releases check for DEVEL_RELEASE = 1
 #
 # if [ "${DEVEL_RELEASE-}" = 1 ]; then

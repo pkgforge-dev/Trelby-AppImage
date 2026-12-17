@@ -10,7 +10,7 @@ export UPINFO="gh-releases-zsync|${GITHUB_REPOSITORY%/*}|${GITHUB_REPOSITORY#*/}
 export ICON=/usr/share/trelby/resources/icon256.png
 export DESKTOP=/usr/share/applications/trelby.desktop
 export DEPLOY_PYTHON=1
-export ALWAYS_SOFTWARE=1 # gtk3 is not hardware accelerated
+export USE_HOST_DRIVERS=1
 
 # Deploy dependencies
 quick-sharun /usr/bin/trelby /usr/lib/libgtk-3.so*
